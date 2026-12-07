@@ -1,0 +1,251 @@
+# JMI skill taxonomy — reference vocabulary used to RECOGNISE skills in job text.
+# Format:  Canonical name | kind | default category slug or - | aliases separated by ';'
+# Alias markers:  !Alias  case-sensitive
+#                 ?Alias  case-sensitive AND ambiguous (counted only with technical context nearby)
+#                 ~alias  case-insensitive but ambiguous
+# The canonical name is added automatically as a case-insensitive alias unless it is
+# listed with a marker. Admins can edit everything in Admin → Skill taxonomy.
+# ---------------------------------------------------------------- languages
+Python | language | - | python3; python 3; py3
+R | language | data-science | ?R; R programming; R language; RStudio; tidyverse; ggplot2; dplyr
+SQL | language | data-science | sql; t-sql; tsql; pl/sql; plsql; ansi sql
+Java | language | - | java 8; java 11; java 17; java 21; j2ee; java ee
+Scala | language | - | scala
+C++ | language | - | c++; cpp; c++11; c++17; c++20
+C | language | - | ?C
+C# | language | - | c#; csharp; c sharp
+Go | language | cloud-computing | ?Go; golang
+Rust | language | - | ~rust
+JavaScript | language | - | javascript; js; ecmascript; es6
+TypeScript | language | - | typescript
+Julia | language | data-science | ?Julia
+MATLAB | language | data-science | matlab
+SAS | language | data-science | !SAS; sas programming
+Bash | language | cloud-computing | bash; shell scripting; shell script; unix shell
+PowerShell | language | cloud-computing | powershell
+Kotlin | language | - | kotlin
+Swift | language | - | ?Swift
+Ruby | language | - | ~ruby; ruby on rails; rails
+PHP | language | - | php
+Perl | language | - | ~perl
+Haskell | language | - | haskell
+Lua | language | - | ~lua
+Dart | language | - | ?Dart
+Solidity | language | - | solidity
+CUDA | language | machine-learning | cuda
+HTML/CSS | language | - | html; html5; css; css3
+# ---------------------------------------------------------------- ML / AI libraries & frameworks
+PyTorch | framework | machine-learning | pytorch; torch; pytorch lightning
+TensorFlow | framework | machine-learning | tensorflow; tf2; tensorflow 2; tfx
+Keras | framework | machine-learning | keras
+scikit-learn | library | machine-learning | scikit-learn; scikit learn; sklearn; scikit
+XGBoost | library | machine-learning | xgboost
+LightGBM | library | machine-learning | lightgbm
+CatBoost | library | machine-learning | catboost
+JAX | framework | machine-learning | !JAX; flax
+Hugging Face | platform | ai | hugging face; huggingface; hf transformers; hugging face transformers
+Transformers | concept | ai | ~transformers; transformer models; transformer architecture; transformer-based models; transformers library
+LangChain | framework | ai | langchain; langgraph
+LlamaIndex | framework | ai | llamaindex; llama index; llama-index
+OpenAI API | platform | ai | openai api; openai; chatgpt api; azure openai
+Anthropic Claude | platform | ai | anthropic; claude api
+spaCy | library | ai | spacy
+NLTK | library | ai | nltk
+Gensim | library | ai | gensim
+OpenCV | library | ai | opencv; open cv
+YOLO | library | ai | !YOLO; yolov5; yolov8
+ONNX | tool | machine-learning | onnx; onnx runtime
+TensorRT | tool | machine-learning | tensorrt
+vLLM | tool | ai | vllm
+Ollama | tool | ai | ollama
+pandas | library | data-science | pandas
+NumPy | library | data-science | numpy
+SciPy | library | data-science | scipy
+statsmodels | library | data-science | statsmodels
+Matplotlib | library | data-science | matplotlib
+Seaborn | library | data-science | seaborn
+Plotly | library | data-science | plotly; dash plotly
+Polars | library | data-science | polars
+Dask | library | data-science | dask
+Ray | framework | machine-learning | ?Ray; ray tune; ray serve; anyscale
+Jupyter | tool | data-science | jupyter; jupyter notebook; jupyterlab; ipython notebook
+Streamlit | framework | data-science | streamlit
+Gradio | framework | ai | gradio
+MLflow | tool | machine-learning | mlflow
+Kubeflow | tool | machine-learning | kubeflow
+Weights & Biases | tool | machine-learning | weights & biases; weights and biases; wandb
+DVC | tool | machine-learning | !DVC; data version control
+Feast | tool | machine-learning | ?Feast; feast feature store
+BentoML | tool | machine-learning | bentoml
+Triton Inference Server | tool | machine-learning | triton inference server; nvidia triton
+Amazon SageMaker | platform | machine-learning | sagemaker; aws sagemaker; amazon sagemaker
+Vertex AI | platform | machine-learning | vertex ai; google vertex ai
+Azure Machine Learning | platform | machine-learning | azure machine learning; azure ml; azureml
+Databricks | platform | data-science | databricks; databricks lakehouse
+# ---------------------------------------------------------------- AI / ML concepts
+Machine Learning | concept | machine-learning | machine learning; machine-learning; ml models; ml algorithms
+Deep Learning | concept | machine-learning | deep learning; deep-learning; deep neural networks; dnn
+Neural Networks | concept | machine-learning | neural networks; neural network; !ANN
+Natural Language Processing | concept | ai | natural language processing; !NLP; nlu; natural language understanding; text mining
+Computer Vision | concept | ai | computer vision; image recognition; image processing; object detection; image classification; image segmentation
+Large Language Models | concept | ai | large language models; large language model; !LLM; !LLMs; llm-based; foundation models
+Generative AI | concept | ai | generative ai; genai; gen ai; generative models
+Retrieval-Augmented Generation | concept | ai | retrieval augmented generation; retrieval-augmented generation; !RAG
+Prompt Engineering | concept | ai | prompt engineering; prompt design; prompting techniques
+AI Agents | concept | ai | ai agents; agentic ai; agentic workflows; autonomous agents; multi-agent systems
+Fine-tuning | concept | ai | fine-tuning; fine tuning; finetuning; lora; qlora; peft; rlhf
+Embeddings | concept | ai | embeddings; vector embeddings; word embeddings; sentence embeddings
+Reinforcement Learning | concept | machine-learning | reinforcement learning; deep reinforcement learning
+Recommender Systems | concept | machine-learning | recommender systems; recommendation systems; recommendation engines; collaborative filtering
+Speech Recognition | concept | ai | speech recognition; automatic speech recognition; !ASR; speech-to-text; text-to-speech
+Time Series Analysis | concept | data-science | time series; time-series; time series forecasting
+Forecasting | concept | data-science | forecasting; demand forecasting
+Feature Engineering | concept | machine-learning | feature engineering
+MLOps | methodology | machine-learning | mlops; ml ops; llmops
+Model Deployment | concept | machine-learning | model deployment; model serving; deploying models; model inference
+Statistics | concept | data-science | statistics; statistical analysis; statistical modeling; statistical modelling; statistical methods
+Probability | concept | data-science | probability theory; probabilistic modeling; bayesian statistics; bayesian
+A/B Testing | concept | data-science | a/b testing; a/b tests; ab testing; split testing; experimentation platform
+Hypothesis Testing | concept | data-science | hypothesis testing; statistical significance
+Regression Analysis | concept | data-science | regression analysis; linear regression; logistic regression
+Causal Inference | concept | data-science | causal inference; causal modeling; uplift modeling
+Data Analysis | concept | data-science | data analysis; data analytics; exploratory data analysis; !EDA
+Data Visualization | concept | data-science | data visualization; data visualisation; dashboarding; dashboards
+Predictive Modeling | concept | data-science | predictive modeling; predictive modelling; predictive analytics
+Data Mining | concept | data-science | data mining
+Big Data | concept | data-science | big data
+Optimization | concept | data-science | ~optimization; mathematical optimization; operations research; linear programming
+Linear Algebra | concept | data-science | linear algebra
+Responsible AI | concept | ai | responsible ai; ai ethics; ai governance; model explainability; explainable ai; !XAI
+# ---------------------------------------------------------------- data engineering
+Apache Spark | framework | data-science | ~spark; apache spark; pyspark; spark sql; spark streaming
+Hadoop | framework | data-science | hadoop; hdfs; mapreduce
+Apache Kafka | platform | - | kafka; apache kafka; kafka streams
+Apache Airflow | tool | data-science | airflow; apache airflow; mwaa
+dbt | tool | data-science | !dbt; data build tool; dbt core; dbt cloud
+Apache Flink | framework | - | flink; apache flink
+Apache Hive | tool | data-science | apache hive; hiveql
+Apache Beam | framework | - | apache beam
+ETL | concept | data-science | !ETL; elt; etl pipelines; data pipelines; data pipeline
+Data Warehousing | concept | data-science | data warehousing; data warehouse; data lake; lakehouse; data lakehouse
+Data Modeling | concept | data-science | data modeling; data modelling; dimensional modeling; star schema
+Snowflake | platform | data-science | ?Snowflake; snowflake data cloud
+Google BigQuery | platform | data-science | bigquery; big query
+Amazon Redshift | platform | data-science | redshift; amazon redshift
+Fivetran | tool | data-science | fivetran
+Informatica | tool | data-science | informatica
+Talend | tool | data-science | talend
+# ---------------------------------------------------------------- databases
+PostgreSQL | database | - | postgresql; postgres; psql
+MySQL | database | - | mysql; mariadb
+Microsoft SQL Server | database | - | sql server; mssql; ms sql; microsoft sql server
+Oracle Database | database | - | oracle database; oracle db; ?Oracle
+MongoDB | database | - | mongodb; mongo db
+Redis | database | - | redis
+Cassandra | database | - | cassandra; apache cassandra
+Elasticsearch | database | - | elasticsearch; elastic search; opensearch; elk stack
+DynamoDB | database | cloud-computing | dynamodb; dynamo db
+Neo4j | database | - | neo4j; graph database; graph databases
+SQLite | database | - | sqlite
+Vector Databases | database | ai | vector database; vector databases; vector db; vector store; vector stores
+Pinecone | database | ai | pinecone
+Weaviate | database | ai | weaviate
+Milvus | database | ai | milvus
+FAISS | library | ai | faiss
+Chroma | database | ai | ~chroma; chromadb; chroma db
+pgvector | database | ai | pgvector
+NoSQL | concept | - | nosql; no-sql
+# ---------------------------------------------------------------- BI / analytics tools
+Tableau | tool | data-science | tableau
+Power BI | tool | data-science | power bi; powerbi; dax
+Looker | tool | data-science | looker; lookml; looker studio
+Qlik | tool | data-science | qlik; qlikview; qlik sense
+Microsoft Excel | tool | data-science | ?Excel; ms excel; microsoft excel; advanced excel; vba
+SPSS | tool | data-science | spss
+Stata | tool | data-science | ?Stata
+Alteryx | tool | data-science | alteryx
+Google Analytics | tool | data-science | google analytics; ga4
+# ---------------------------------------------------------------- cloud platforms & services
+Amazon Web Services | platform | cloud-computing | aws; amazon web services
+Microsoft Azure | platform | cloud-computing | azure; microsoft azure
+Google Cloud Platform | platform | cloud-computing | gcp; google cloud; google cloud platform
+Oracle Cloud | platform | cloud-computing | oracle cloud; !OCI
+IBM Cloud | platform | cloud-computing | ibm cloud
+Alibaba Cloud | platform | cloud-computing | alibaba cloud; aliyun
+AWS Lambda | platform | cloud-computing | aws lambda; lambda functions
+Amazon EC2 | platform | cloud-computing | ec2; amazon ec2
+Amazon S3 | platform | cloud-computing | !S3; amazon s3; aws s3
+Amazon EKS | platform | cloud-computing | !EKS; amazon eks; aws eks
+Amazon ECS | platform | cloud-computing | !ECS; amazon ecs; fargate
+AWS Glue | tool | cloud-computing | aws glue
+Amazon Bedrock | platform | ai | bedrock; amazon bedrock; aws bedrock
+Azure Kubernetes Service | platform | cloud-computing | !AKS; azure kubernetes service
+Azure Functions | platform | cloud-computing | azure functions
+Azure Data Factory | tool | cloud-computing | azure data factory; !ADF
+Azure DevOps | tool | cloud-computing | azure devops; vsts
+Google Kubernetes Engine | platform | cloud-computing | !GKE; google kubernetes engine
+Google Cloud Functions | platform | cloud-computing | cloud functions; cloud run
+Serverless | concept | cloud-computing | serverless; serverless architecture; faas
+Cloud Architecture | concept | cloud-computing | cloud architecture; cloud-native; cloud native; multi-cloud; hybrid cloud
+Cloud Security | concept | cloud-computing | cloud security; !IAM; identity and access management
+Cloud Migration | concept | cloud-computing | cloud migration; cloud migrations; lift and shift
+# ---------------------------------------------------------------- DevOps / infrastructure
+Docker | tool | cloud-computing | docker; dockerfile; docker compose; containerization; containers
+Kubernetes | platform | cloud-computing | kubernetes; k8s; kubectl; openshift
+Helm | tool | cloud-computing | ~helm; helm charts
+Terraform | tool | cloud-computing | terraform; opentofu
+Ansible | tool | cloud-computing | ansible
+Puppet | tool | cloud-computing | ?Puppet
+Chef | tool | cloud-computing | ?Chef
+Pulumi | tool | cloud-computing | pulumi
+AWS CloudFormation | tool | cloud-computing | cloudformation; aws cdk; !CDK
+Infrastructure as Code | methodology | cloud-computing | infrastructure as code; infrastructure-as-code; !IaC
+CI/CD | methodology | cloud-computing | ci/cd; ci cd; cicd; continuous integration; continuous delivery; continuous deployment
+Jenkins | tool | cloud-computing | ~jenkins
+GitHub Actions | tool | cloud-computing | github actions
+GitLab CI | tool | cloud-computing | gitlab ci; gitlab-ci; gitlab ci/cd
+Argo CD | tool | cloud-computing | argocd; argo cd; argo workflows
+DevOps | methodology | cloud-computing | devops; devsecops
+Site Reliability Engineering | methodology | cloud-computing | site reliability engineering; !SRE
+Prometheus | tool | cloud-computing | prometheus
+Grafana | tool | cloud-computing | grafana
+Datadog | tool | cloud-computing | datadog
+Splunk | tool | cloud-computing | splunk
+New Relic | tool | cloud-computing | new relic
+Observability | concept | cloud-computing | observability; monitoring and alerting; opentelemetry
+Linux | platform | cloud-computing | linux; unix; ubuntu; red hat; rhel; centos
+Networking | concept | cloud-computing | ~networking; tcp/ip; !DNS; load balancing; !VPC; !VPN
+Microservices | concept | - | microservices; micro-services; microservice architecture
+Service Mesh | concept | cloud-computing | service mesh; istio; linkerd
+Nginx | tool | - | nginx
+Git | tool | - | git; github; gitlab; bitbucket; version control
+# ---------------------------------------------------------------- software engineering
+REST APIs | concept | - | rest api; rest apis; restful; restful apis; rest services
+GraphQL | concept | - | graphql
+gRPC | concept | - | grpc
+FastAPI | framework | - | fastapi
+Flask | framework | - | ~flask
+Django | framework | - | django; django rest framework; drf
+Spring Boot | framework | - | spring boot; spring framework; springboot
+Node.js | framework | - | node.js; nodejs; node js; express.js; expressjs
+React | framework | - | ?React; react.js; reactjs
+Angular | framework | - | angular; angularjs
+Vue.js | framework | - | vue.js; vuejs; vue 3
+.NET | framework | - | .net; .net core; dotnet; asp.net
+Celery | tool | - | celery
+RabbitMQ | tool | - | rabbitmq
+Unit Testing | concept | - | unit testing; unit tests; pytest; junit; test-driven development; !TDD
+Object-Oriented Programming | concept | - | object-oriented programming; object oriented programming; !OOP
+Data Structures and Algorithms | concept | - | data structures; algorithms and data structures; data structures and algorithms
+System Design | concept | - | system design; distributed systems; scalable systems
+Software Architecture | concept | - | software architecture; design patterns; solution architecture
+Cybersecurity | concept | - | cybersecurity; information security; application security; owasp
+# ---------------------------------------------------------------- methodologies & soft skills
+Agile | methodology | - | agile; scrum; kanban; agile methodologies
+Jira | tool | - | jira; confluence
+Communication | soft | - | communication skills; excellent communication; written and verbal communication; verbal and written communication
+Teamwork | soft | - | teamwork; team player; collaboration skills; cross-functional collaboration
+Problem Solving | soft | - | problem solving; problem-solving; analytical thinking; critical thinking
+Leadership | soft | - | leadership; team leadership; mentoring; mentorship
+Stakeholder Management | soft | - | stakeholder management; stakeholder communication
+Project Management | methodology | - | project management

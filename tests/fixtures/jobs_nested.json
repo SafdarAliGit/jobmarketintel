@@ -1,0 +1,8 @@
+{"meta": {"count": 2}, "data": {"jobs": [
+  {"id": "a-1", "position": "Senior Data Engineer", "company": {"name": "Zeta Corp"},
+   "location": "Amsterdam, Netherlands", "published": "2025-05-01T10:00:00Z",
+   "description": "<p>Apache Spark, Airflow and <b>Snowflake</b>. 5+ years of experience.</p>", "skills": ["Spark", "dbt"]},
+  {"id": "a-2", "position": "MLOps Engineer", "company": {"name": "Eta"},
+   "location": "Remote", "published": "2025-05-03",
+   "description": "MLflow, Kubeflow, Kubernetes, Python.", "skills": []}
+]}}

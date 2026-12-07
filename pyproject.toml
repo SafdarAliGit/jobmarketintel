@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobmarketintel"
+version = "1.0.0"
+description = "Offline-first AI Job Market Intelligence System"
+requires-python = ">=3.12,<3.14"
+readme = "README.md"
+license = { text = "Proprietary" }
+dependencies = [
+    "Django>=5.2,<5.3",
+    "django-ninja>=1.3,<2",
+    "waitress>=3.0",
+    "whitenoise>=6.7",
+    "argon2-cffi>=23.1",
+    "cryptography>=43",
+    "platformdirs>=4.2",
+    "httpx>=0.27",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "openpyxl>=3.1",
+    "PyYAML>=6.0",
+    "spacy>=3.7,<3.9",
+    "scikit-learn>=1.5",
+    "nltk>=3.9",
+    "rapidfuzz>=3.9",
+    "reportlab>=4.2",
+    "psutil>=6.0",
+    "tomli-w>=1.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+online = ["beautifulsoup4>=4.12", "anthropic>=1.0", "scrapy>=2.11", "selenium>=4.24"]
+dev = ["pytest>=8", "pytest-django>=4.9", "playwright>=1.48", "ruff"]
+
+[project.scripts]
+jmi-nlp = "ai_engine.server:main"
+
+[tool.setuptools.packages.find]
+include = ["jmi_shared*", "backend*", "ai_engine*", "data_import*", "scraping*", "database*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.json", "*.qss", "*.png", "*.svg", "*.html", "*.txt"]
+database = ["seeds/*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "backend.config.settings.test"
+pythonpath = [".", "backend"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: slow tests",
+    "postgres: requires a PostgreSQL server (JMI_TEST_PG_URL)",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110

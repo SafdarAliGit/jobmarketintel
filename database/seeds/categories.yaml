@@ -1,0 +1,22 @@
+# Target categories. Keywords drive the rule-based classifier until enough
+# manually confirmed labels exist to train the statistical model.
+- name: Artificial Intelligence
+  slug: ai
+  is_target: true
+  title_keywords: [ai engineer, ai developer, ai specialist, ai researcher, artificial intelligence, llm, nlp, natural language, computer vision, prompt engineer, generative ai, genai, conversational ai, ai architect, ai scientist, ai/ml]
+  keywords: [artificial intelligence, generative ai, genai, large language model, llm, llms, nlp, natural language processing, computer vision, prompt engineering, retrieval augmented generation, rag, langchain, llamaindex, transformers, hugging face, chatbot, conversational ai, ai agents, agentic, openai, gpt, bert, diffusion, speech recognition, vector database, fine-tuning, embeddings, responsible ai]
+- name: Machine Learning
+  slug: machine-learning
+  is_target: true
+  title_keywords: [machine learning, ml engineer, mlops, deep learning, ml scientist, ml developer, ml platform, applied scientist, ml ops]
+  keywords: [machine learning, deep learning, neural network, neural networks, pytorch, tensorflow, keras, scikit-learn, xgboost, lightgbm, model training, model deployment, mlops, mlflow, kubeflow, feature engineering, feature store, model serving, reinforcement learning, supervised learning, unsupervised learning, gradient boosting, hyperparameter, sagemaker, vertex ai]
+- name: Data Science
+  slug: data-science
+  is_target: true
+  title_keywords: [data scientist, data science, data analyst, analytics, statistician, quantitative analyst, decision scientist, research scientist, business intelligence, bi analyst, insights analyst]
+  keywords: [data science, statistics, statistical, statistical modeling, data analysis, data analytics, predictive modeling, a/b testing, hypothesis testing, regression, forecasting, data visualization, tableau, power bi, pandas, numpy, r, sql, jupyter, experimentation, causal inference, time series, dashboards, insights, econometrics]
+- name: Cloud Computing
+  slug: cloud-computing
+  is_target: true
+  title_keywords: [cloud, devops, site reliability, sre, platform engineer, infrastructure engineer, solutions architect, cloud architect, cloud engineer, kubernetes, aws, azure, gcp, devsecops, systems engineer]
+  keywords: [cloud, cloud computing, aws, amazon web services, azure, google cloud, gcp, kubernetes, docker, terraform, infrastructure as code, devops, ci/cd, serverless, cloudformation, ansible, helm, microservices, containers, iaas, paas, saas, cloud migration, cloud security, observability, prometheus, grafana, site reliability, networking, linux]

@@ -1,0 +1,30 @@
+degrees:
+  - {name: "Associate degree", level: associate, aliases: ["associate degree", "associate's degree", "associates degree"]}
+  - {name: "Bachelor's degree", level: bachelor, aliases: ["bachelor", "bachelors", "bachelor's", "bsc", "b.sc", "b.s.", "bs degree", "ba degree", "b.a.", "b.tech", "btech", "b.e.", "beng", "b.eng", "undergraduate degree", "4-year degree", "four-year degree"]}
+  - {name: "Master's degree", level: master, aliases: ["master", "masters", "master's", "msc", "m.sc", "m.s.", "ms degree", "m.tech", "mtech", "mba", "m.eng", "meng", "graduate degree", "postgraduate degree"]}
+  - {name: "PhD", level: phd, aliases: ["phd", "ph.d", "ph.d.", "doctorate", "doctoral degree", "dphil"]}
+certifications:
+  - {name: "AWS Certified Solutions Architect", aliases: ["aws certified solutions architect", "aws solutions architect", "aws saa", "saa-c03"]}
+  - {name: "AWS Certified Machine Learning", aliases: ["aws certified machine learning", "aws machine learning specialty", "mls-c01", "aws certified machine learning engineer"]}
+  - {name: "AWS Certified Developer", aliases: ["aws certified developer", "dva-c02"]}
+  - {name: "AWS Certified DevOps Engineer", aliases: ["aws certified devops engineer", "aws devops professional"]}
+  - {name: "AWS Certified Cloud Practitioner", aliases: ["aws certified cloud practitioner", "aws cloud practitioner", "clf-c02"]}
+  - {name: "Azure Administrator (AZ-104)", aliases: ["az-104", "azure administrator associate", "azure administrator"]}
+  - {name: "Azure Solutions Architect (AZ-305)", aliases: ["az-305", "az-303", "azure solutions architect"]}
+  - {name: "Azure AI Engineer (AI-102)", aliases: ["ai-102", "azure ai engineer"]}
+  - {name: "Azure Data Scientist (DP-100)", aliases: ["dp-100", "azure data scientist"]}
+  - {name: "Azure Data Engineer (DP-203)", aliases: ["dp-203", "azure data engineer associate"]}
+  - {name: "Azure Fundamentals (AZ-900)", aliases: ["az-900", "azure fundamentals"]}
+  - {name: "Google Professional Machine Learning Engineer", aliases: ["google professional machine learning engineer", "gcp machine learning engineer", "professional machine learning engineer"]}
+  - {name: "Google Professional Data Engineer", aliases: ["google professional data engineer", "gcp data engineer", "professional data engineer"]}
+  - {name: "Google Professional Cloud Architect", aliases: ["google professional cloud architect", "gcp cloud architect", "professional cloud architect"]}
+  - {name: "Certified Kubernetes Administrator (CKA)", aliases: ["cka", "certified kubernetes administrator"]}
+  - {name: "Certified Kubernetes Application Developer (CKAD)", aliases: ["ckad", "certified kubernetes application developer"]}
+  - {name: "HashiCorp Terraform Associate", aliases: ["terraform associate", "hashicorp certified terraform"]}
+  - {name: "TensorFlow Developer Certificate", aliases: ["tensorflow developer certificate", "tensorflow certification"]}
+  - {name: "Databricks Certified", aliases: ["databricks certified", "databricks certification"]}
+  - {name: "SnowPro Core", aliases: ["snowpro", "snowflake certification"]}
+  - {name: "PMP", aliases: ["pmp", "project management professional"]}
+  - {name: "Certified ScrumMaster", aliases: ["csm", "certified scrummaster", "certified scrum master", "psm"]}
+  - {name: "CompTIA Security+", aliases: ["security+", "comptia security+"]}
+  - {name: "CISSP", aliases: ["cissp"]}

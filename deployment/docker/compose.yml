@@ -1,0 +1,25 @@
+# docker compose -f deployment/docker/compose.yml up -d   (from the repository root)
+# Put an HTTPS reverse proxy in front before exposing beyond localhost.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_DB: jmi, POSTGRES_USER: jmi, POSTGRES_PASSWORD: "${PG_PASSWORD:?set PG_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  web:
+    build: { context: ../.., dockerfile: deployment/docker/Dockerfile }
+    command: web
+    environment: &env
+      PG_HOST: db
+      PG_PASSWORD: "${PG_PASSWORD}"
+      JMI_ADMIN_PASSWORD: "${JMI_ADMIN_PASSWORD:-}"
+      JMI_NLP_MODE: inprocess
+    volumes: [jmidata:/var/lib/jmi]
+    ports: ["127.0.0.1:8740:8740"]
+    depends_on: [db]
+  worker:
+    build: { context: ../.., dockerfile: deployment/docker/Dockerfile }
+    command: worker
+    environment: *env
+    volumes: [jmidata:/var/lib/jmi]
+    depends_on: [web]
+volumes: { pgdata: {}, jmidata: {} }

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --background: #f6f6f4;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --border: #e2e1dc;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --text-3: #75746f;
+  --primary: #4f46e5;
+  --primary-fg: #ffffff;
+  --danger: #d03b3b;
+  --good: #0ca30c;
+  --warning: #fab219;
+  --serious: #ec835a;
+  --ring: #4f46e5;
+  --grid: #e7e6e1;
+  /* brand + section accents (UI chrome only — charts keep --series-*) */
+  --accent-indigo: #4f46e5; --accent-violet: #7c3aed; --accent-teal: #0d9488; --accent-amber: #c2710c;
+  --accent-rose: #e11d48; --accent-sky: #0284c7; --accent-emerald: #059669; --accent-slate: #64748b;
+  --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0d9488 100%);
+  /* categorical slots (fixed order, never cycled) */
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
+  --series-5: #e87ba4; --series-6: #008300; --series-7: #6250d6; --series-8: #e34948;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --background: #121211; --surface: #1a1a19; --surface-2: #262624; --border: #33332f;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86; --grid: #2c2c29;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+    --primary: #6366f1; --ring: #818cf8;
+    --accent-indigo: #818cf8; --accent-violet: #a78bfa; --accent-teal: #2dd4bf; --accent-amber: #fbbf24;
+    --accent-rose: #fb7185; --accent-sky: #38bdf8; --accent-emerald: #34d399; --accent-slate: #94a3b8;
+    --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #14b8a6 100%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121211; --surface: #1a1a19; --surface-2: #262624; --border: #33332f;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86; --grid: #2c2c29;
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+  --primary: #6366f1; --ring: #818cf8;
+  --accent-indigo: #818cf8; --accent-violet: #a78bfa; --accent-teal: #2dd4bf; --accent-amber: #fbbf24;
+  --accent-rose: #fb7185; --accent-sky: #38bdf8; --accent-emerald: #34d399; --accent-slate: #94a3b8;
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #14b8a6 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-ring: var(--ring);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-rose: var(--accent-rose);
+  --color-accent-sky: var(--accent-sky);
+  --color-accent-emerald: var(--accent-emerald);
+  --color-accent-slate: var(--accent-slate);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--background); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+*:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Brand gradient helpers — use sparingly (logo, top rule, progress, title underline). */
+.bg-brand { background-image: var(--gradient-brand); }
+.text-brand { background-image: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-rule { height: 3px; background-image: var(--gradient-brand); }

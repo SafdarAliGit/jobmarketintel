@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Run Application
+Comment=Start the AI Job Market Intelligence app and open it in the browser
+Exec=sh -c "cd \\"\\$(dirname \\"\\$0\\")\\" && exec bash launchers/run.sh" %k
+Icon=utilities-terminal
+Terminal=true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Setup
+Comment=Install Python env, packages, spaCy model, frontend, database and admin account
+Exec=sh -c "cd \\"\\$(dirname \\"\\$0\\")\\" && exec bash launchers/setup.sh" %k
+Icon=utilities-terminal
+Terminal=true

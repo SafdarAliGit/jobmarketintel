@@ -94,3 +94,25 @@ def test_import_disabled_setting(admin_client):
     s.save()
     r = admin_client.post("/api/v1/imports/upload", {"file": SimpleUploadedFile("a.csv", b"title\nx\n")})
     assert r.status_code == 403
+
+
+def test_retried_import_processes_jobs_left_by_crashed_attempt(admin_client):
+    """A worker crash after inserting rows but before NLP must not strand them as pending on retry."""
+    from backend.apps.imports.models import ImportBatch
+    from backend.apps.imports.tasks import import_task
+
+    prev = upload(admin_client)
+    bid = prev["batch_id"]
+    admin_client.post(f"/api/v1/imports/{bid}/commit", json.dumps({"column_map": CMAP}), content_type="application/json")
+    # Simulate the state an interrupted first attempt leaves behind: rows inserted, NLP never finished.
+    Job.objects.filter(import_batch_id=bid).update(nlp_status="pending")
+    ImportBatch.objects.filter(pk=bid).update(status="importing")
+
+    class Ctx:
+        def progress(self, *a):
+            pass
+
+    res = import_task({"batch_id": bid}, Ctx())
+    b = ImportBatch.objects.get(pk=bid)
+    assert b.status == "done" and b.rows_imported == 5 and res["imported"] == 5
+    assert Job.objects.filter(import_batch_id=bid, nlp_status="done").count() == 5

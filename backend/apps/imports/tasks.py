@@ -28,4 +28,4 @@ def import_task(payload, ctx):
     batch.status, batch.finished_at = "done", timezone.now()
     batch.error_message = message
     batch.save()
-    return {"imported": len(ids), "message": message}
+    return {"imported": batch.rows_imported, "message": message}

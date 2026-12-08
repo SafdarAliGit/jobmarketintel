@@ -220,10 +220,15 @@ def run_import(batch: ImportBatch, progress=None) -> dict:
                            .values_list("id", flat=True))
         if progress:
             progress(int(60 * (i + len(chunk)) / max(1, len(valid))), f"imported {i + len(chunk)}/{len(valid)} rows")
+    # Count from the database, not just this run: if the task is retried after a crash, jobs inserted by the
+    # earlier attempt are reported as duplicates by analyse() but still belong to this batch.
+    owned = batch.jobs.count()
     batch.rows_total = summary["rows_total"]
-    batch.rows_imported = len(created_ids)
-    batch.rows_duplicate = summary["duplicates"] + (len(valid) - len(created_ids))
+    batch.rows_imported = owned
+    batch.rows_duplicate = max(0, summary["duplicates"] + len(valid) - owned)
     batch.rows_error = summary["errors"]
     batch.status = "processing"
     batch.save()
-    return {"job_ids": created_ids, **summary}
+    # Every job of this batch still awaiting NLP, including ones left unprocessed by an interrupted attempt.
+    pending = list(batch.jobs.filter(nlp_status__in=["pending", "stale", "failed"]).values_list("id", flat=True))
+    return {"job_ids": pending, "created_ids": created_ids, **summary}

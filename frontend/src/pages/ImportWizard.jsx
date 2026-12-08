@@ -1,8 +1,9 @@
-import { CheckCircle2, FileUp, Upload } from "lucide-react";
+import { CheckCircle2, FileUp, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "@/api/client";
-import { useApi } from "@/api/hooks";
+import { useApi, useApiMutation } from "@/api/hooks";
+import { useAuth } from "@/auth/AuthContext";
 import { PageHeader, TaskProgress } from "@/components/layout/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,6 +45,14 @@ export default function ImportWizard() {
   const [errPage, setErrPage] = useState(1);
   const presets = useApi("/import-mappings");
   const history = useApi("/imports", { page_size: 10 }, { refetchInterval: step === 3 ? 3000 : false });
+  const { can } = useAuth();
+  const delRows = useApiMutation((id) => api(`/imports/${id}`, { method: "DELETE" }), {
+    invalidate: ["/imports", "/analytics", "/jobs"],
+    onError: (e) => setErr(e.message),
+  });
+  const removeRows = (b) => {
+    if (confirm(`Remove all ${fmt.int(b.rows_imported)} rows imported by #${b.id} (${b.file})? This cannot be undone.`)) delRows.mutate(b.id);
+  };
 
   const wrap = async (fn) => { setBusy(true); setErr(null); try { await fn(); } catch (e) { setErr(e.message); } finally { setBusy(false); } };
 
@@ -113,10 +122,18 @@ export default function ImportWizard() {
             <CardContent className="space-y-2">
               {(history.data?.items || []).length === 0 && <p className="text-sm text-text-3">No imports yet.</p>}
               {(history.data?.items || []).map((b) => (
-                <Link key={b.id} to={`/import/${b.id}`} className="flex items-center justify-between rounded px-2 py-1 text-sm hover:bg-surface-2">
-                  <span className="truncate">#{b.id} {b.file}</span>
-                  <Badge tone={b.status === "done" ? "good" : b.status === "failed" ? "danger" : "warning"}>{b.status}</Badge>
-                </Link>
+                <div key={b.id} className="flex items-center gap-1 rounded px-2 py-1 text-sm hover:bg-surface-2">
+                  <Link to={`/import/${b.id}`} className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                    <span className="truncate">#{b.id} {b.file}</span>
+                    <Badge tone={b.status === "done" ? "good" : b.status === "failed" ? "danger" : "warning"}>{b.status}</Badge>
+                  </Link>
+                  {can("edit_jobs") && b.status === "done" && (
+                    <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0 text-danger" title="Remove imported rows" aria-label={`Remove rows imported by #${b.id}`}
+                      disabled={delRows.isPending} onClick={() => removeRows(b)}>
+                      {delRows.isPending && delRows.variables === b.id ? <Spinner /> : <Trash2 className="h-4 w-4" />}
+                    </Button>
+                  )}
+                </div>
               ))}
             </CardContent></Card>
         </div>
